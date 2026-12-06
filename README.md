@@ -38,16 +38,18 @@ Requires Python 3.12 or later.
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-analyst info
+analyst download
 ```
 
-On macOS or Linux, activate with `source .venv/bin/activate`.
+On macOS or Linux, activate with `source .venv/bin/activate`. Run `analyst` from the repo root.
 
 ## Commands
 
 | Command | Does |
 |---|---|
 | `analyst info` | Show the version and the active settings |
+| `analyst download` | Download the 16 reports to `data/raw/` (about 160 MB) and verify their sha256 |
+| `analyst download --only seb --force` | Download one company (or one `doc_id`) again |
 | `pytest` | Run the tests (no network, no API key) |
 | `ruff check . ; ruff format --check .` | Lint and format check, same as CI |
 
@@ -55,7 +57,11 @@ On macOS or Linux, activate with `source .venv/bin/activate`.
 
 | Path | Purpose |
 |---|---|
+| `data/reports.yaml` | Manifest: company, fiscal year, language, URL and pinned sha256 per report |
+| `data/raw/` | Downloaded PDFs, named `<doc_id>.pdf` (git-ignored) |
 | `src/analyst/models.py` | Data contracts between pipeline stages: report, page, chunk, citation, answer |
+| `src/analyst/ingest/manifest.py` | Load, validate and save the manifest |
+| `src/analyst/ingest/download.py` | Streamed, verified downloads; never replaces a verified file |
 | `src/analyst/config.py` | Settings from `ANALYST_*` environment variables or `.env` |
 | `src/analyst/cli.py` | The `analyst` command |
 | `tests/` | pytest suite |
@@ -68,6 +74,7 @@ On macOS or Linux, activate with `source .venv/bin/activate`.
 | Variable | Default | Meaning |
 |---|---|---|
 | `ANALYST_DATA_DIR` | `data` | Downloaded PDFs, parsed pages and the index (git-ignored) |
+| `ANALYST_MANIFEST_PATH` | `data/reports.yaml` | Report manifest |
 | `ANALYST_GENERATION_MODEL` | `claude-opus-5-5` | Claude model for answers |
 | `ANALYST_EMBEDDING_MODEL` | `Snowflake/snowflake-arctic-embed-l-v2.0` | Local embedding model |
 | `ANALYST_RERANKER_MODEL` | `BAAI/bge-reranker-v2-m3` | Local cross-encoder reranker |
@@ -77,8 +84,22 @@ Copy `.env.example` to `.env` to override. Claude access, needed from stage 1 st
 
 ## Data
 
-The annual reports are public PDFs published by the companies. They are downloaded at runtime
-and not redistributed in this repo.
+English editions of the FY2024 and FY2025 annual reports, 4,076 pages in total:
+
+| Company | Sector | Pages 2024 | Pages 2025 |
+|---|---|---|---|
+| Volvo Group | Industrials | 220 | 232 |
+| Atlas Copco | Industrials | 169 | 174 |
+| Sandvik | Industrials | 160 | 180 |
+| SKF | Industrials | 175 | 163 |
+| Ericsson | Telecom equipment | 244 | 236 |
+| SEB | Bank | 307 | 350 |
+| Handelsbanken | Bank | 388 | 352 |
+| Swedbank | Bank | 386 | 340 |
+
+The reports are public PDFs from the companies' websites or their official press-release
+attachments on Cision. They are downloaded at runtime and not redistributed in this repo. The
+pinned sha256 makes sure page numbers in the eval labels refer to the same files for everyone.
 
 ## License
 
