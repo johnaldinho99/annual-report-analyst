@@ -80,13 +80,18 @@ question ─▶ company/year filters ─▶ BM25 top 50 + dense top 50 ─▶ RR
 Each step is one or a few small commits with tests. Develop on two reports (Volvo 2025 and
 SEB 2025) and add the other 14 once step 7 works.
 
-### 1. Manifest and download
+### 1. Manifest and download ✅
 
 - `data/reports.yaml` with `company_id`, `company`, `fiscal_year`, `language`, `url`, `sha256`,
   validated by `ReportRef`.
 - `analyst download`: fetch to `data/raw/<doc_id>.pdf`, skip files already present, pin the
   sha256 on first download and verify it after that.
 - Tests: manifest validation; a checksum mismatch fails loudly.
+- Result: 16 reports, 4,076 pages. Every URL was checked by opening the PDF (company, year,
+  language, complete report). Company sites are used where they serve the PDF to a script;
+  otherwise the company's own Cision attachment (Ericsson's and Swedbank's sites answer 403 to
+  scripts, Handelsbanken's site builds its links in JavaScript, SEB 2025 came from the press
+  release).
 
 ### 2. Page extraction
 

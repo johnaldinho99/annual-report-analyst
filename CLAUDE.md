@@ -27,5 +27,11 @@ Rules for working in this repo. Setup and commands: README.md. Roadmap and decis
 - Snowflake is optional (stages 3 and 4) and sits behind the same interface as the local
   backend. Nothing may require a Snowflake account to run.
 - Generated data (`data/raw`, `data/parsed`, `data/index`) is git-ignored. Small curated files
-  (`data/reports.yaml`, `evals/*.yaml`) are committed.
+  (`data/reports.yaml`, `evals/*.yaml`) are committed. Run `analyst` from the repo root.
+- New report URLs: prefer the company site if it serves the PDF to a script, otherwise the
+  company's Cision attachment (`mb.cision.com/Main/...`). Open the PDF and check company, year,
+  language and that it is the full report before adding it. SEB's `dld/...?opendocument` links
+  return an HTML page; use the `alldocsbyunid/.../$FILE/...pdf` link instead.
+- A checksum mismatch means the published file changed. Check the eval page labels for that
+  report before removing the old pin and downloading again.
 - Update README.md, PLAN.md and this file in the same branch as the change they describe.

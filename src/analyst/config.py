@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="ANALYST_", env_file=".env", extra="ignore")
 
     data_dir: Path = Path("data")
+    manifest_path: Path = Path("data/reports.yaml")
     generation_model: str = "claude-opus-5-5"
     embedding_model: str = "Snowflake/snowflake-arctic-embed-l-v2.0"
     reranker_model: str = "BAAI/bge-reranker-v2-m3"

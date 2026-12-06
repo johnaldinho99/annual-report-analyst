@@ -1,0 +1,101 @@
+# Annual reports covered by the index. Edit by hand; `analyst download` adds sha256.
+# A pinned sha256 fixes the exact file that eval page labels refer to. If a company
+# republishes a report, the download fails until the pin is checked and updated.
+# fiscal_year is the year in which the fiscal year ends.
+reports:
+- company_id: volvo
+  company: Volvo Group
+  fiscal_year: 2024
+  language: en
+  url: https://www.volvogroup.com/content/dam/volvo-group/markets/master/events/2025/annual-reports/volvo-group-annual-report-2024.pdf
+  sha256: 214cc7b27d96278ab4ed3734447a01ebeec71b1d2ce741c4b1d2190e4e51734d
+- company_id: volvo
+  company: Volvo Group
+  fiscal_year: 2025
+  language: en
+  url: https://www.volvogroup.com/content/dam/volvo-group/markets/master/news/2026/feb/Volvo-Group-Annual-Report-2025.pdf
+  sha256: ca74641be34570fec12eb2d0c52ec2b7aa29c26c6ea4c3887abe10974970b604
+- company_id: atlas-copco
+  company: Atlas Copco
+  fiscal_year: 2024
+  language: en
+  url: https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20250320-annual-report-2024-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf
+  sha256: 4f0aa7b2650357a4e93b4382e9ecef855a92409dfa188495d9c4a0f325fd0fa0
+- company_id: atlas-copco
+  company: Atlas Copco
+  fiscal_year: 2025
+  language: en
+  url: https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf
+  sha256: 70d076bd915ecb111549426d3bf2b585626e117e20509f42c84dd001915e4164
+- company_id: sandvik
+  company: Sandvik
+  fiscal_year: 2024
+  language: en
+  url: https://www.annualreport.sandvik/en/2024/_assets/downloads/entire-en-svk-ar24.pdf
+  sha256: 12270ff1cfdeca4482a0e1f1f2e558c0347c21a6123af47738f76e84313d0bc7
+- company_id: sandvik
+  company: Sandvik
+  fiscal_year: 2025
+  language: en
+  url: https://www.annualreport.sandvik/en/2025/_assets/downloads/entire-en-svk-ar25.pdf
+  sha256: b3f7b20c4dc8a59fd92bc6a89ed5b8efa19a0328b816837cae7d8864438af165
+- company_id: skf
+  company: SKF
+  fiscal_year: 2024
+  language: en
+  url: https://www.skf.com/financial-reports-service/download/2214/report/Annual%20Report%202024
+  sha256: fe115c2c4076857fbaddc984f01be83f9e2e357467043bd2eb1132eec6afff87
+- company_id: skf
+  company: SKF
+  fiscal_year: 2025
+  language: en
+  url: https://www.skf.com/financial-reports-service/download/2242/report/Annual%20Report%202025
+  sha256: 065739ef743bd04cd8f5bee66eaaf0c19dc7abbdd168252eff607176e752c930
+- company_id: ericsson
+  company: Ericsson
+  fiscal_year: 2024
+  language: en
+  url: https://mb.cision.com/Main/15448/4111351/3285959.pdf
+  sha256: 1a05b73b5ea4be5cd6c96bc411656536fc4497905b1ab4cb19ac7a369c59dfb3
+- company_id: ericsson
+  company: Ericsson
+  fiscal_year: 2025
+  language: en
+  url: https://mb.cision.com/Main/15448/4316310/3963269.pdf
+  sha256: 935b64ca2977c5e0a9a82cdec3796a130992a3c2adb2e387a494fd9375538578
+- company_id: seb
+  company: SEB
+  fiscal_year: 2024
+  language: en
+  url: https://webapp.sebgroup.com/mb/mblib.nsf/alldocsbyunid/0C76B7571DFB23F5C1258C4900320544/$FILE/SEB_Annual_Report_2024_ENG.pdf
+  sha256: b535bcdfbecbc248ed806c60e96c76e15e8741cd705d47519252e89fc0fa26e2
+- company_id: seb
+  company: SEB
+  fiscal_year: 2025
+  language: en
+  url: https://mb.cision.com/Main/4324/4322283/3986670.pdf
+  sha256: 9314aae273ecca9b269277dad1d11851e9e3188adedbe04fbaa4df11e761df64
+- company_id: handelsbanken
+  company: Handelsbanken
+  fiscal_year: 2024
+  language: en
+  url: https://mb.cision.com/Main/3555/4111826/3288310.pdf
+  sha256: 54f1545842e3d2ae120518b9abe46dcd30a73e9f58a92dcbf6093b329325c266
+- company_id: handelsbanken
+  company: Handelsbanken
+  fiscal_year: 2025
+  language: en
+  url: https://mb.cision.com/Main/3555/4313583/3954479.pdf
+  sha256: 3b757bc166dedc47211dcfd6ffdc4c1da60c3dc034613dc654fe7005b1b6c148
+- company_id: swedbank
+  company: Swedbank
+  fiscal_year: 2024
+  language: en
+  url: https://mb.cision.com/Main/67/4111985/3289763.pdf
+  sha256: add35457e9f89e966b2c05bed12f35c0cb7d465a2bce08591573e42eed5e2d2f
+- company_id: swedbank
+  company: Swedbank
+  fiscal_year: 2025
+  language: en
+  url: https://mb.cision.com/Main/67/4310162/3942919.pdf
+  sha256: d16afc74c782c77ccee2384423119d36d2687be5aa5ef33d56107740fe133dba
