@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets
+.env
+
+# Pipeline output: downloaded reports, parsed pages, vector index
+data/raw/
+data/parsed/
+data/index/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
