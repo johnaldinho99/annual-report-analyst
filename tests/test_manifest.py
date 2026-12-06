@@ -1,7 +1,10 @@
+from pathlib import Path
+
 import pytest
 
 from analyst.ingest.manifest import HEADER, ManifestError, load_manifest, save_manifest, select
 
+REPO_MANIFEST = Path(__file__).parents[1] / "data" / "reports.yaml"
 SHA = "a" * 64
 
 VALID = f"""
@@ -72,3 +75,13 @@ def test_select_by_company_or_document(tmp_path):
     assert [r.doc_id for r in select(reports, ["volvo-2025-en"])] == ["volvo-2025-en"]
     with pytest.raises(ManifestError, match="unknown report or company: nordea"):
         select(reports, ["nordea"])
+
+
+def test_committed_manifest_has_two_pinned_english_reports_per_company():
+    reports = load_manifest(REPO_MANIFEST)
+    years = {}
+    for report in reports:
+        years.setdefault(report.company_id, set()).add(report.fiscal_year)
+    assert len(years) == 8
+    assert all(y == {2024, 2025} for y in years.values()), years
+    assert all(r.language == "en" and r.sha256 for r in reports)
